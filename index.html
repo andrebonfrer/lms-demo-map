@@ -1,0 +1,57 @@
+cat > index.html <<'EOF'
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LMS Demo</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .wrap { padding: 14px 16px; display:grid; gap:12px; }
+    .row { display:flex; align-items:center; gap:10px; font-size:16px; }
+    .boom { width:220px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.15); animation: pop 520ms ease-out; }
+    @keyframes pop { 0%{transform:scale(.7);opacity:0} 60%{transform:scale(1.05);opacity:1} 100%{transform:scale(1);opacity:1} }
+    button { margin-left:auto; padding:6px 10px; border-radius:10px; border:1px solid #ddd; background:#fafafa; cursor:pointer; }
+    .hint { color:#666; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <input id="fireworks" type="radio" name="demo" />
+      <label for="fireworks"><strong>Press this button!</strong></label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div class="hint">Select the radio button to reveal fireworks.</div>
+    <div id="stage" class="hint">No fireworks yet.</div>
+  </div>
+
+  <script>
+    const radio = document.getElementById("fireworks");
+    const reset = document.getElementById("reset");
+    const stage = document.getElementById("stage");
+    const fireworksUrl =
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Fireworks_in_Sydney%2C_Australia.jpg/640px-Fireworks_in_Sydney%2C_Australia.jpg";
+
+    function render(selected) {
+      if (!selected) {
+        stage.className = "hint";
+        stage.textContent = "No fireworks yet.";
+        return;
+      }
+      stage.className = "";
+      stage.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = fireworksUrl;
+      img.alt = "Fireworks";
+      img.className = "boom";
+      stage.appendChild(img);
+    }
+
+    radio.addEventListener("change", () => render(true));
+    reset.addEventListener("click", () => { radio.checked = false; render(false); });
+
+    render(false);
+  </script>
+</body>
+</html>
